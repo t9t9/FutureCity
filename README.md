@@ -2,13 +2,13 @@
 
 **A city after the last tram**  /  Interactive 3D short  /  Chrome · WebGL 2
 
-<a href="https://github.com/t9t9/FutureCity/releases/download/v1.0.0/FutureCity.mp4"><img src="media/future-city.gif" width="800" height="450" alt="A flight through the neon crossing, a rainy market and the homes above it"></a>
+<a href="https://t9t9.github.io/FutureCity/"><img src="media/future-city.gif" width="800" height="450" alt="Open Future City in your browser · 브라우저에서 바로 실행"></a>
 
-[**실행본 받기 · Download ZIP**](https://github.com/t9t9/FutureCity/releases/download/v1.0.0/FutureCity.zip)　·　[**20초 영상 · Full HD video**](https://github.com/t9t9/FutureCity/releases/download/v1.0.0/FutureCity.mp4)　·　[Credits](CREDITS.md)
+[**▶ 바로 실행 · Play in browser**](https://t9t9.github.io/FutureCity/)　·　[오프라인 실행본 · ZIP](https://github.com/t9t9/FutureCity/releases/download/v1.0.0/FutureCity.zip)　·　[20초 영상 · Full HD video](https://github.com/t9t9/FutureCity/releases/download/v1.0.0/FutureCity.mp4)　·　[Credits](CREDITS.md)
 
-ZIP을 풀고 **FutureCity.html**을 Chrome에서 열어 주세요. **C**를 누르면 8개 장면을 따라 도시를 여행합니다. 처음 키를 누르거나 화면을 클릭하면 소리가 켜집니다.
+위 영상을 클릭하면 Chrome에서 3D 도시가 바로 열립니다. **C**를 누르면 8개 장면을 따라 도시를 여행합니다. 처음 키를 누르거나 화면을 클릭하면 소리가 켜집니다. 오프라인에서는 ZIP을 풀고 **FutureCity.html**을 여세요.
 
-Unzip the download and open **FutureCity.html** in Chrome. Press **C** for an eight-shot tour. Sound starts with your first click or keypress. The city runs offline.
+Click the preview to explore the city in your browser. Press **C** for an eight-shot tour. Sound starts with your first click or keypress. For offline use, unzip the download and open **FutureCity.html** in Chrome.
 
 ## 막차가 지나간 뒤
 

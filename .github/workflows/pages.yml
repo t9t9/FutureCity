@@ -1,0 +1,47 @@
+name: Publish Future City
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/pages.yml]
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and unpack the published player
+        env:
+          RELEASE: v1.0.0
+          ZIP_SHA256: fdc3dc0b081823accc0ab2b57dc5c9e5bb52e2a8e216d2f2eb2205273422e5d6
+        run: |
+          set -eu
+          curl --fail --location --silent --show-error --retry 3 \
+            "https://github.com/t9t9/FutureCity/releases/download/$RELEASE/FutureCity.zip" \
+            --output FutureCity.zip
+          echo "$ZIP_SHA256  FutureCity.zip" | sha256sum --check -
+          mkdir site
+          unzip -p FutureCity.zip FutureCity.html > site/index.html
+          test -s site/index.html
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: site
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5.0.1
