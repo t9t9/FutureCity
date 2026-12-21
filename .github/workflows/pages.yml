@@ -18,8 +18,8 @@ jobs:
     steps:
       - name: Verify and unpack the published player
         env:
-          RELEASE: v1.0.0
-          ZIP_SHA256: fdc3dc0b081823accc0ab2b57dc5c9e5bb52e2a8e216d2f2eb2205273422e5d6
+          RELEASE: v1.1.0
+          ZIP_SHA256: 9869d18cafd3f0eab01aabbe58fd9a87dba9c1376f8371ed8fa96cf871255c8b
         run: |
           set -eu
           curl --fail --location --silent --show-error --retry 3 \
