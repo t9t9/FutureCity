@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03101b"><title>Future City</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath fill='%2352fff0' d='M2 28V11L8 7V28M12 28V4L18 0V28M22 28V12L28 8V28'/%3E%3C/svg%3E">
+<style>/* STYLE */</style>
+</head>
+<body class="at-title">
+<canvas id="city" aria-label="Explore Future City in 3D"></canvas>
+<div id="hud">
+  <header>
+    <button id="logo" aria-label="Main menu" title="Main menu · Esc"><svg viewBox="0 0 43 36" aria-hidden="true"><path fill="currentColor" d="M1 34 10 5H42L36 12H16L14.6 16H31L25 23H12.4L9 34Z"/><path d="M17 34 19.4 27H30L39 16H42L34 34Z" fill="#fff"/></svg>FUTURE CITY</button>
+    <div id="location"><b></b><span id="district">DOWNTOWN CORE</span></div>
+    <div class="metrics"><div><svg viewBox="0 0 24 24"><path d="M3 20h18M12 17V3m-6 6 6-6 6 6"/></svg><strong id="alt">13</strong> M</div>
+    <i></i><div><svg viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6"/><circle cx="12" cy="14" r="1.5"/></svg><strong id="speed">0</strong> M/S</div></div>
+    <button id="cinema" class="pane" title="Play cinematic · 38 seconds"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 2L21 12 4 22Z"/></svg>Play cinematic<kbd>C</kbd></button>
+  </header>
+  <aside>
+    <button id="perf" title="Graphics settings and performance" aria-controls="graphics" aria-expanded="false"><svg viewBox="0 0 20 16" class="bars"><path d="M2 14V10M7 14V7M12 14V4M17 14V1"/></svg><strong id="fps">–</strong> FPS</button>
+    <div id="tools" class="pane">
+      <button id="rain" aria-pressed="true" aria-label="Rain" title="Rain"><svg viewBox="0 0 24 24"><path d="M6 15H5a4 4 0 0 1-.4-8A6 6 0 0 1 16 6a4.5 4.5 0 0 1 3 9h-1M10 12l-3 8m8-8-3 8m5-3-1 3"/></svg></button>
+      <button id="bloom" aria-pressed="true" aria-label="Bloom" title="Bloom"><svg viewBox="0 0 24 24"><path d="M11 2q0 10 10 10-10 0-10 10 0-10-10-10Q11 12 11 2ZM19 2v5m-2.5-2.5h5M19 17v4m-2-2h4"/></svg></button>
+      <button id="audio" aria-pressed="true" aria-label="Audio" title="Sound on · Click to mute"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="waves" d="M16 8q4 4 0 8M19 4q7 8 0 16"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+      <button id="mix" aria-expanded="false" aria-controls="mixer" aria-label="Audio mixer" title="Music, traffic and ambience"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17.5" rx="3.2" ry="2.5"/><ellipse cx="18" cy="15.5" rx="3.2" ry="2.5"/></svg></button>
+      <button id="quality" title="Cycle quality · Select FPS for settings" aria-label="Graphics quality"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>AUTO</span></button>
+    </div>
+    <button id="hide" class="pane" title="Hide HUD · H" aria-label="Hide HUD"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg></button>
+  </aside>
+  <section id="graphics" class="pane" aria-label="Graphics settings" hidden>
+    <div><b>RENDER / <span id="mode"></span></b><button id="graphicsClose" aria-label="Close graphics settings">×</button></div>
+    <label>Graphics quality<select id="tier"><option>AUTO</option><option>ULTRA</option><option>HIGH</option><option>MEDIUM</option><option>PERF</option></select></label>
+    <label>Tone mapping<select id="tone"><option>ACES</option><option>AgX</option></select></label>
+    <label id="temporalRow">Temporal anti-aliasing (TAA)<input id="temporal" type="checkbox" checked></label>
+    <label>Camera motion blur<input id="motion" type="checkbox"></label>
+    <label>Depth of field<input id="dof" type="checkbox"></label>
+    <output id="renderStats"></output>
+    <small id="adapter"></small>
+  </section>
+  <section id="mixer" class="pane" aria-label="Audio mixer" hidden>
+    <div><b>LAST TRAM</b><button id="mixclose" aria-label="Close mixer">×</button></div>
+    <label>Music<input type="range" min="0" max="100" value="80" data-bus="music" aria-label="Music"><output>80</output></label>
+    <label>Traffic<input type="range" min="0" max="100" value="80" data-bus="sfx" aria-label="Vehicles and horns"><output>80</output></label>
+    <label>Ambience<input type="range" min="0" max="100" value="80" data-bus="ambience" aria-label="Ambience"><output>80</output></label>
+  </section>
+  <nav class="pane" aria-label="Quick travel">
+    <div id="navhead"><svg viewBox="0 0 24 24"><path d="M10 20H3l6-8H5L14 2l-3 8h5Z" fill="currentColor" stroke="none"/></svg>QUICK TRAVEL<button id="more" aria-label="More destinations">1 / 4 ›</button></div>
+    <button><svg viewBox="0 0 24 24"><path d="M2 21h20M4 21V9l6-3v15M10 21V3h6v18m0-11 5 2v9M7 11v1m0 3v1m6-9v1m0 3v1"/></svg>Downtown Core<kbd>1</kbd></button>
+    <button><svg viewBox="0 0 24 24"><path d="M2 5q4 2 10-3 6 5 10 3l-2 4H4ZM6 10v11m12-11v11M3 14h18M9 14v2m6-2v2M2 21h6m8 0h6"/></svg>Chinatown Gate<kbd>2</kbd></button>
+    <button><svg viewBox="0 0 24 24"><path d="M1 17h22M5 21V4m14 0v17M1 12q3-1 4-6 7 10 14 0 1 5 4 6M9 10v7m6-7v7"/></svg>Skybridge<kbd>3</kbd></button>
+    <button><svg viewBox="0 0 24 24"><path d="M2 20h20M5 20v-6h3m8 6V10h4v10M9 20V7l4-3 1 16M12 4V1M2 7h4m-2 2V5"/></svg>Upper Skyline<kbd>4</kbd></button>
+    <button hidden><svg viewBox="0 0 24 24"><path d="m3 12 3-6h12l3 6v7H3zm0 0h18m-15 3h3m6 0h3M5 19v2m14-2v2"/></svg>Rainy Boulevard<kbd>5</kbd></button>
+    <button hidden><svg viewBox="0 0 24 24"><path d="m2 8 10-6 10 6-5 1v4l5 3H2l5-3V9zm2 1h16M6 16v5h12v-5"/></svg>Dragon Pavilion<kbd>6</kbd></button>
+    <button hidden><svg viewBox="0 0 24 24"><path d="M2 19h6v-6h6V7h7M3 13 15 1M3 22h18"/></svg>Sky Garden Steps<kbd>7</kbd></button>
+    <button hidden><svg viewBox="0 0 24 24"><path d="m4 5 8 5 8-5M4 11l8 5 8-5M4 17l8 5 8-5"/></svg>Sky Junction<kbd>8</kbd></button>
+    <button hidden><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 13h18M12 3v18M6 6h3m6 10h3"/></svg>Office Windows<kbd>9</kbd></button>
+    <button hidden><svg viewBox="0 0 24 24"><path d="M4 12V6q0-2 2-2h12q2 0 2 2v6M5 18v2m14-2v2M2 18v-6a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v6Z"/></svg>Sky Lounge<kbd>0</kbd></button>
+    <button hidden><svg viewBox="0 0 24 24"><circle cx="10" cy="7" r="3"/><path d="M3 20v-3a7 5 0 0 1 14 0v3m0-16a3 3 0 0 1 0 6m1 3q4 1 4 6"/></svg>Night Market<kbd>−</kbd></button>
+    <button hidden><svg viewBox="0 0 24 24"><path d="m3 12 3-6h12l3 6v7H3zm0 0h18m-15 3h3m6 0h3M5 19v2m14-2v2"/></svg>Sports Coupe<kbd>=</kbd></button>
+    <button hidden><svg viewBox="0 0 24 24"><path d="M2 21h7v-6h6V9h7M5 12l2-4 3 1 2 3M7 8l-3 7m3-5 3 2v3"/><circle cx="9" cy="4" r="1.5"/></svg>Garden Walk<kbd>J</kbd></button>
+    <button hidden><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17V7m-3 3 3-3 3 3m5-3v10m-3-3 3 3 3-3"/></svg>Glass Elevator<kbd>K</kbd></button>
+    <button hidden><svg viewBox="0 0 24 24"><path d="M2 14h20M4 14v7h16v-7M8 14v7m4-7v7m4-7v7M6 11V3h12v8m-6-8v8"/></svg>Balcony Gathering<kbd>L</kbd></button>
+    <button hidden><svg viewBox="0 0 24 24"><path d="M4 21V3h16v18M2 21h20M8 21V8h8v13m-4-13v13M10 5h4"/></svg>Elevator Landing<kbd>I</kbd></button>
+  </nav>
+  <footer class="pane">
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>Move</span>
+    <span><kbd>SHIFT</kbd>Boost</span>
+    <span><kbd>E</kbd><kbd>Q</kbd>Altitude</span>
+    <span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v9H5"/><path fill="currentColor" d="M11 3q-6 1-5 8h5Z"/></svg>Left drag<em>Pan</em></span>
+    <span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v9h7"/><path fill="currentColor" d="M13 3q6 1 5 8h-5Z"/></svg>Right drag<em>Orbit</em></span>
+    <span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4" stroke-width="3"/></svg>Wheel<em>Zoom</em></span>
+  </footer>
+  <div id="radar"><canvas width="380" height="380" id="map"></canvas></div>
+</div>
+<button id="restore" class="pane" title="Show HUD · H" hidden>HUD <kbd>H</kbd></button>
+<div id="boot"><span>FUTURE CITY</span><i></i></div>
+<!-- TITLE -->
+<!-- LICENSE -->
+<script>/* APP */</script>
+</body></html>

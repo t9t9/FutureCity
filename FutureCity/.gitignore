@@ -1,0 +1,5 @@
+node_modules/
+build/
+FutureCity.html
+*.log
+__pycache__/

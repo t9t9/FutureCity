@@ -1,0 +1,81 @@
+<main id="home" aria-label="Future City Main menu">
+  <img id="cover" alt="" src="data:image/webp;base64,/* COVER */" fetchpriority="high">
+  <div class="home-tools">
+    <button id="homeSound" aria-label="Mute sound" title="Mute sound" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="waves" d="M16 8q4 4 0 8M19 4q7 8 0 16"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg>
+    </button>
+    <button id="fullScreen" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path class="expand" d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/><path class="shrink" d="M9 4v5H3m18 0h-6V4M3 15h6v5m6 0v-5h6"/></svg></button>
+  </div>
+  <div class="title-stack">
+    <h1 aria-label="Future City">
+      <svg viewBox="0 0 586 207" aria-hidden="true" class="wordmark">
+        <defs>
+          <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".66" stop-color="#f1f8ff"/><stop offset="1" stop-color="#cae3f3"/></linearGradient>
+          <linearGradient id="aqua" x2=".15" y2="1"><stop stop-color="#99fffa"/><stop offset=".6" stop-color="#52fff0"/><stop offset="1" stop-color="#13d9e8"/></linearGradient>
+          <g id="letters" fill-rule="evenodd">
+            <g fill="url(#silver)">
+              <path d="M0 84V15L15 0H88L74 18H24V33H71L58 51H24V75L0 88Z"/>
+              <path d="M91 0H115V63H149V0H173V65L155 83H103L91 71Z"/>
+              <path d="M180 0H264L251 19H230V83H206V19H180Z"/>
+              <path d="M267 0H291V63H325V0H349V65L331 83H279L267 71Z"/>
+              <path d="M359 0H430L444 14V39L430 53H422L449 83H418L382 41V83H359ZM382 18V37H417L421 33V22L417 18Z"/>
+              <path d="M453 0H538L522 18H477V32H525L511 49H477V64H532L515 83H453Z"/>
+            </g>
+            <g fill="url(#aqua)">
+              <path d="M0 115L21 94H127L109 116H36L29 123V163L36 170H121L102 193H17L0 176Z"/>
+              <path d="M131 94H160V193H131Z"/>
+              <path d="M169 94H273L257 116H232V193H203V116H169Z"/>
+              <path d="M276 94H309L339 131L367 94H402L353 153V181L324 200V153Z"/>
+            </g>
+          </g>
+        </defs>
+        <g transform="translate(46,3) skewX(-13)">
+          <use href="#letters" transform="translate(-2 2)" opacity=".36"/>
+          <use href="#letters"/>
+          <path fill="#59ffee" d="M-26 54H57L54 56H-26ZM447 29H552L550 31H447ZM45 181H165L163 183H45Z"/>
+          <path fill="#ff4c77" d="M-33 67H33V69H-33ZM173 7H218L216 9H173ZM267 144H351L353 146H265Z"/>
+        </g>
+        <g transform="translate(417,109)" fill="none" stroke="#ff557a" stroke-width="4" stroke-linejoin="miter" stroke-linecap="square">
+          <path d="M1 1H70L80 11V80H10L1 71Z"/>
+          <path d="M14 12H35V24H14V35H35M48 12H58V35M48 35H68M14 46H35V69H14ZM14 57.5H35M67 46H47V69H67V57.5H47" stroke-width="5.2"/>
+        </g>
+      </svg>
+    </h1>
+    <div id="choices" aria-label="Menu">
+      <button id="enterCity" class="lead">
+        <svg viewBox="0 0 24 24"><path d="M5 4 20 12 5 20Z" fill="currentColor" stroke="none"/></svg>
+        <span>Enter City</span><svg class="end" viewBox="0 0 34 20"><path d="M3 10h26m-8-7 8 7-8 7"/></svg>
+      </button>
+      <button id="introFilm"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M6.5 4v16m11-16v16M3 9h3m12 0h3M3 15h3m12 0h3M10 9l5 3-5 3Z"/></svg>Play Cinematic</button>
+      <button id="introOptions" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M9 5l1-2h4l1 2 2 1 2-.2 2 3-1.6 2v2L21 15l-2 3.3-2-.3-2 1-1 2h-4l-1-2-2-1-2 .3L3 15l1.5-2v-2L3 9l2-3.2 2 .2Z"/><circle cx="12" cy="12" r="3.3"/></svg>Settings</button>
+      <button id="introHelp" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q0 4-3 2l-3-3H8l-3 3q-3 2-3-2l1-5q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2.6-2h.1" stroke-width="2"/></svg>Controls</button>
+    </div>
+  </div>
+  <div class="home-foot">
+    <div id="homeStatus" role="status"><i></i><span>Loading city</span></div>
+    <div class="home-hints"><kbd>↑</kbd><kbd>↓</kbd> Navigate <kbd>Enter</kbd> Select</div>
+    <div class="view-switch" role="group" aria-label="Starting location">
+      <div class="view-info" aria-live="polite">
+        <div class="view-count"><span id="pointNumber">01</span><i></i><span id="pointTotal">04</span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M19.5 10C19.5 15.5 12 22 12 22S4.5 15.5 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></svg><b id="pointName">Dragon Pavilion</b></div>
+      </div>
+      <button id="prevView" disabled aria-label="Previous starting location" title="Previous starting location · ←"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button id="nextView" disabled aria-label="Next starting location" title="Next starting location · →"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <dialog id="homePanel" aria-labelledby="homeHeading">
+    <div class="dialog-head"><h2 id="homeHeading"></h2><button id="homeBack" aria-label="Close" title="Close · Esc"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+    <div id="homeOptions" hidden></div>
+    <div id="homeHelp" hidden>
+      <div><b>Move</b><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div>
+      <div><b>Ascend / descend</b><span><kbd>E</kbd><kbd>Q</kbd></span></div>
+      <div><b>Boost</b><kbd>Shift</kbd></div>
+      <div><b>Pan</b><span>Left drag</span></div>
+      <div><b>Orbit</b><span>Right drag or swipe</span></div>
+      <div><b>Zoom</b><span>Mouse wheel</span></div>
+      <div><b>Toggle cinematic</b><kbd>C</kbd></div>
+      <div><b>Toggle HUD</b><kbd>H</kbd></div>
+      <div><b>Main menu</b><span>Top-left logo or <kbd>Esc</kbd></span></div>
+    </div>
+  </dialog>
+</main>

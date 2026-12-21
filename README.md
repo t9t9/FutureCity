@@ -1,14 +1,12 @@
-# Future City  ·  막차가 지나간 뒤
+# Future City · 2186
 
-**A city after the last tram**  /  Interactive 3D short  /  Chrome · WebGL 2
+[**▶ Play in browser · 브라우저에서 바로 플레이**](https://t9t9.github.io/FutureCity/)　·　[Offline ZIP](https://github.com/t9t9/FutureCity/releases/download/v1.1.0/FutureCity.zip)　·　[20s film · Full HD](https://github.com/t9t9/FutureCity/releases/download/v1.1.0/FutureCity.mp4)　·　[Build from source](BUILD.md)　·　[Credits](CREDITS.md)
 
-<a href="https://t9t9.github.io/FutureCity/"><img src="media/future-city.gif" width="800" height="450" alt="Open Future City in your browser · 브라우저에서 바로 실행"></a>
+<a href="https://t9t9.github.io/FutureCity/"><img src="media/future-city.gif" width="800" height="450" alt="Fly from the cloud layer through the rainy streets to Dragon Pavilion"></a>
 
-[**▶ 바로 실행 · Play in browser**](https://t9t9.github.io/FutureCity/)　·　[오프라인 실행본 · ZIP](https://github.com/t9t9/FutureCity/releases/download/v1.0.0/FutureCity.zip)　·　[20초 영상 · Full HD video](https://github.com/t9t9/FutureCity/releases/download/v1.0.0/FutureCity.mp4)　·　[Credits](CREDITS.md)
+Choose a starting view with **←** or **→**, then select **Enter City**. Choose **Play Cinematic** to watch the eight shots of *Last Tram*. The English player runs in a WebGL 2 browser. To play offline, extract the ZIP and open **FutureCity.html**.
 
-위 영상을 클릭하면 Chrome에서 3D 도시가 바로 열립니다. **C**를 누르면 8개 장면을 따라 도시를 여행합니다. 처음 키를 누르거나 화면을 클릭하면 소리가 켜집니다. 오프라인에서는 ZIP을 풀고 **FutureCity.html**을 여세요.
-
-Click the preview to explore the city in your browser. Press **C** for an eight-shot tour. Sound starts with your first click or keypress. For offline use, unzip the download and open **FutureCity.html** in Chrome.
+**←**와 **→**로 출발 지점을 고르고 **Enter City**를 누르세요. **Play Cinematic**은 여덟 장면으로 이어지는 단편 *막차가 지나간 뒤*를 재생합니다. 메뉴와 조작 안내는 모두 영어입니다. 오프라인에서는 ZIP을 풀고 **FutureCity.html**을 여세요.
 
 ## 막차가 지나간 뒤
 
@@ -18,6 +16,7 @@ Click the preview to explore the city in your browser. Press **C** for an eight-
 
 ### 도시를 만든 과정
 
+- **v1.1.0** — 메인 메뉴에서 네 곳의 전경을 미리 볼 수 있다. 거리와 창가를 오갈 때 자동 화질 설정이 프레임 시간에 따라 해상도를 조절한다. WebGPU를 지원하면 간접광 계산에 사용하고, 지원하지 않는 환경에서는 CPU가 계산을 맡는다.
 - **거리에서 창가까지** — 건물마다 폭과 깊이, 상층부의 형태를 달리했다. 창문에는 방의 깊이와 보는 각도에 따라 가구가 다르게 보이는 실내 시차 셰이더를 적용했다.
 - **비와 빛** — 젖은 아스팔트와 유리에 간판과 자동차 불빛이 비친다. HDR 환경광, 계단식 그림자와 높이에 따라 농도가 달라지는 구름으로 거리와 상공을 구분했다.
 - **주민과 교통** — Blender로 쿠페와 건축 부품을 모델링하고 보행자 모델을 다듬었다. 두 계단 구역에 64명이 오가며, 유리 승강기 두 대는 다섯 층을 잇는다. 발코니 113곳에는 268명이 모여 있다.
@@ -31,6 +30,7 @@ A hundred metres overhead, a neighbour steps out of a glass lift and takes the g
 
 ### Building the city
 
+- **v1.1.0** — The new menu previews four starting views. Automatic quality adapts resolution to frame time. WebGPU computes indirect light on supported devices, with a CPU fallback.
 - **From the street to the window** — Towers vary in depth, width and silhouette. A parallax shader shifts the view into furnished rooms as the camera passes each window.
 - **Rain and light** — Wet asphalt and glazing pick up signs and passing headlights. HDR lighting, cascaded shadows and layers of cloud give the skyline a different atmosphere from the streets below.
 - **People in motion** — Blender was used to build the coupé and architectural parts and to adapt the pedestrian models. Sixty-four residents walk the two stair routes. Two glass lifts connect five levels, and 268 neighbours gather in 113 balcony groups.
@@ -40,7 +40,7 @@ A hundred metres overhead, a neighbour steps out of a glass lift and takes the g
 
 | Keys | 한국어 | English |
 | --- | --- | --- |
-| C · Esc | 시네마틱 재생 · 나가기 | Play the tour · exit |
+| C · Esc | 시네마틱 전환 · 이전 화면으로 | Toggle the film · go back |
 | W A S D · Shift | 수평 이동 · 가속 | Move · boost |
 | E · Q | 상승 · 하강 | Rise · descend |
 | LMB · RMB · Wheel | 드래그 이동 · 궤도 회전 · 거리 조절 | Pan · orbit · zoom |
@@ -65,5 +65,5 @@ Select any frame to see the full 1920 × 1080 capture from Chrome.
 | [![Neighbours on the garden stairway](media/07.jpg)](media/07.jpg) | [![A resident travelling in the lift](media/08.jpg)](media/08.jpg) |
 | **09　발코니 · The neighbours** | **10　야시장 · Night market** |
 | [![Three neighbours talking on a balcony](media/09.jpg)](media/09.jpg) | [![Crowd beneath the lanterns](media/10.jpg)](media/10.jpg) |
-| **11　목교 · Footbridge** | **12　용의 누각 · Dragon pavilion** |
-| [![Footbridge high above the market](media/11.jpg)](media/11.jpg) | [![Luminous dragon coiled around a pavilion](media/12.jpg)](media/12.jpg) |
+| **11　공중 보행교 · Skybridge** | **12　용의 누각 · Dragon pavilion** |
+| [![Skybridge between neon towers](media/11.jpg)](media/11.jpg) | [![Luminous dragon coiled around a pavilion](media/12.jpg)](media/12.jpg) |
